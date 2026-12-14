@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
   import { Button } from '#lib/components/ui/button/index.js';
+  import { siteName } from '#lib/site.js';
 
   const notFound = $derived(page.status === 404);
   const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');
@@ -18,7 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>{heading} - Chestnut Ventures Group</title>
+  <title>{heading} - {siteName}</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
