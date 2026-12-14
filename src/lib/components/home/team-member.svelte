@@ -42,14 +42,13 @@
   id={bioId}
   class="flex max-w-[42ch] flex-col gap-3 text-base leading-[1.65] text-soft-foreground lg:gap-3.5 lg:text-[17px]"
 >
+  <!-- The full bio is always in the HTML (only hidden) so search engines can read it. -->
   <p>
-    {member.bio}{#if expanded}{` ${member.more}`}{/if}
+    {member.bio}<span hidden={!expanded}>{` ${member.more}`}</span>
   </p>
-  {#if expanded}
-    {#each member.extra ?? [] as paragraph (paragraph)}
-      <p>{paragraph}</p>
-    {/each}
-  {/if}
+  {#each member.extra ?? [] as paragraph (paragraph)}
+    <p hidden={!expanded}>{paragraph}</p>
+  {/each}
 </div>
 
 <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 lg:mt-5 lg:gap-x-6.5">
